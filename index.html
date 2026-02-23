@@ -190,7 +190,7 @@
             msg.style.color = "white";
             msg.innerText = "Transmitting to Secure Servers...";
 
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            fetch(scriptURL, { method: 'POST', body: new FormData(form),mode: 'no-cors'})
                 .then(response => {
                     msg.style.color = "#00FF00";
                     msg.innerText = "Success! Data recorded for kiranunofficial2720@gmail.com";
@@ -205,4 +205,5 @@
         });
     </script>
 </body>
+
 </html>
