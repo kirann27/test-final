@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TANTRA 2026 | TNDALU Cultural Fest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF0000;
+            --bg-black: #000000;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 1.2rem 8%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--text-white); text-decoration: none; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-white); font-size: 0.9rem; transition: var(--transition); cursor: pointer; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        .hamburger { display: none; cursor: pointer; color: var(--text-white); font-size: 1.5rem; }
+
+        .page-view { display: none; min-height: 100vh; padding-top: 100px; animation: fadeIn 0.6s ease-out; }
+        .page-view.active-view { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero {
+            height: 90vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 0 10%;
+            background: radial-gradient(circle at center, #220000 0%, #000000 100%);
+        }
+
+        .hero h1 { font-size: clamp(3rem, 10vw, 6rem); margin-bottom: 1rem; text-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+        .hero p { font-size: 1.1rem; max-width: 800px; margin-bottom: 2.5rem; color: #ccc; }
+
+        .btn-group { display: flex; gap: 1.5rem; }
+        .btn { padding: 15px 35px; text-decoration: none; font-weight: 600; text-transform: uppercase; transition: var(--transition); cursor: pointer; border-radius: 4px; }
+        .btn-primary { background: var(--primary); color: white; border: 2px solid var(--primary); }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 0, 0, 0.4); }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 50px 20px; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
+        .section-title span { color: var(--primary); }
+
+        .about-card {
+            background: var(--glass); padding: 40px; border: 1px solid var(--glass-border);
+            border-left: 5px solid var(--primary); text-align: justify; color: #ddd;
+        }
+
+        .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .event-card { background: var(--glass); padding: 30px; border: 1px solid var(--glass-border); border-radius: 10px; transition: var(--transition); }
+        .event-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        .event-card h3 { color: var(--primary); margin-bottom: 10px; }
+        .event-meta { font-size: 0.8rem; border-top: 1px solid #333; padding-top: 10px; margin-top: 10px; }
+
+        .reg-box { background: var(--glass); padding: 40px; border: 1px solid var(--glass-border); max-width: 700px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        input, select, textarea { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; outline: none; }
+        input:focus { border-color: var(--primary); }
+
+        footer { padding: 40px 8%; background: #050505; text-align: center; border-top: 1px solid var(--glass-border); }
+        .social-icons a { color: white; font-size: 1.5rem; margin: 0 10px; transition: 0.3s; }
+        .social-icons a:hover { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: -100vh; left: 0; width: 100%; height: 100vh; background: black; flex-direction: column; justify-content: center; align-items: center; transition: 0.5s; }
+            .nav-links.active { top: 0; }
+            .hamburger { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="javascript:void(0)" class="logo" onclick="showPage('home')">TAN<span>TRA</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="showPage('home')" class="nav-item active" id="link-home">Home</a></li>
+            <li><a onclick="showPage('about')" class="nav-item" id="link-about">About</a></li>
+            <li><a onclick="showPage('explore')" class="nav-item" id="link-explore">Explore Events</a></li>
+            <li><a onclick="showPage('contact')" class="nav-item" id="link-contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <main id="home" class="page-view active-view">
+        <section class="hero">
+            <h1>TANTRA 2026</h1>
+            <p>The Ultimate Legal & Cultural Fusion at TNDALU.</p>
+            <div class="btn-group">
+                <button onclick="showPage('explore')" class="btn btn-primary">Register Now</button>
+                <button onclick="showPage('about')" class="btn btn-outline">Learn More</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="about" class="page-view">
+        <div class="container">
+            <h2 class="section-title">The <span>University</span></h2>
+            <div class="about-card">
+                <p>THE TAMIL NADU DR. AMBEDKAR LAW UNIVERSITY WAS ESTABLISHED BY THE STATE OF TAMIL NADU TO ADVANCE AND DISSEMINATE KNOWLEDGE IN LEARNING, TEACHING, AND RESEARCH IN THE FIELD OF LAW... [TEXT TRUNCATED FOR BREVITY]</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="explore" class="page-view">
+        <div class="container">
+            <h2 class="section-title">Event <span>Registration</span></h2>
+            <div class="events-grid">
+                <div class="event-card"><h3>VIVAD 2026</h3><p>Parliamentary Debate.</p></div>
+                <div class="event-card"><h3>NYAYA-NATYA</h3><p>Street Play.</p></div>
+            </div>
+            <div class="reg-box">
+                <form id="googleSheetForm">
+                    <div class="form-group"><input type="text" name="name" placeholder="Full Name" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="Email Address" required></div>
+                    <div class="form-group">
+                        <select name="event" required>
+                            <option value="" disabled selected>Select Your Event</option>
+                            <option value="Vivad">VIVAD</option>
+                            <option value="Nyaya">NYAYA-NATYA</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><input type="text" name="phone" placeholder="Phone Number" required></div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                    <p id="responseMessage" style="text-align: center; margin-top: 15px; font-size: 0.8rem;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page-view">
+        <div class="container"><h2 class="section-title">Contact <span>Us</span></h2><div class="reg-box"><p>Email: kiranunofficial2720@gmail.com</p></div></div>
+    </div>
+
+    <footer>
+        <div class="logo">TAN<span>TRA</span></div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:kiranunofficial2720@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>&copy; 2026 TNDALU Student Council.</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-view'));
+            document.getElementById(pageId).classList.add('active-view');
+            document.querySelectorAll('.nav-item').forEach(l => l.classList.remove('active'));
+            document.getElementById('link-' + pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwcu0hHX32ZSTH2wU6dA3gKZEfJKrhw4jG0CCimoHW6L8l8XRb1IHUElrPLQuCgxWARbg/exec'; 
+        const form = document.getElementById('googleSheetForm');
+        const msg = document.getElementById('responseMessage');
+        const btn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            btn.disabled = true;
+            msg.style.color = "white";
+            msg.innerText = "Transmitting to Secure Servers...";
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    msg.style.color = "#00FF00";
+                    msg.innerText = "Success! Data recorded for kiranunofficial2720@gmail.com";
+                    form.reset();
+                    btn.disabled = false;
+                })
+                .catch(error => {
+                    msg.style.color = "#FF0000";
+                    msg.innerText = "Connection Error. Check Script URL.";
+                    btn.disabled = false;
+                });
+        });
+    </script>
+</body>
+</html>
